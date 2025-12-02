@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - Our Ears Are Open</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f5f0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: #5A4C3D;
+            color: white;
+            padding: 1rem 0;
+        }
+        .logo {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .chat-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: #f9f9f9;
+        }
+        .message {
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            border-radius: 10px;
+            max-width: 70%;
+        }
+        .message-incoming {
+            background: #e8f4ff;
+            align-self: flex-start;
+        }
+        .message-outgoing {
+            background: #5A4C3D;
+            color: white;
+            margin-left: auto;
+        }
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+        .chat-input textarea {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            resize: vertical;
+        }
+        .btn {
+            padding: 10px 20px;
+            background: #5A4C3D;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #8B7355;
+        }
+        .volunteer-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .volunteer-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .volunteer-card:hover {
+            transform: translateY(-5px);
+        }
+        .volunteer-avatar {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <a href="/" class="logo">
+                <i class="fas fa-ear-listen"></i> Our Ears Are Open
+            </a>
+            <nav>
+                <a href="/" style="color: white; text-decoration: none; margin-left: 1rem;">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="/schedule" style="color: white; text-decoration: none; margin-left: 1rem;">
+                    <i class="fas fa-calendar"></i> Schedule
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 style="color: #5A4C3D;">Chat with a Listener</h1>
+        <p>Select a volunteer to start chatting:</p>
+        
+        <!-- Список волонтеров -->
+        <div class="volunteer-list">
+            <div class="volunteer-card" onclick="selectVolunteer('Alex', '🐯')">
+                <div class="volunteer-avatar">🐯</div>
+                <h3>Alex</h3>
+                <p>Life transitions</p>
+                <span style="color: green; font-weight: bold;">Available</span>
+            </div>
+            <div class="volunteer-card" onclick="selectVolunteer('Jamie', '🐻')">
+                <div class="volunteer-avatar">🐻</div>
+                <h3>Jamie</h3>
+                <p>Relationships</p>
+                <span style="color: green; font-weight: bold;">Available</span>
+            </div>
+            <div class="volunteer-card" onclick="selectVolunteer('Casey', '🦊')">
+                <div class="volunteer-avatar">🦊</div>
+                <h3>Casey</h3>
+                <p>Career stress</p>
+                <span style="color: orange; font-weight: bold;">In a call</span>
+            </div>
+            <div class="volunteer-card" onclick="selectVolunteer('Taylor', '🐰')">
+                <div class="volunteer-avatar">🐰</div>
+                <h3>Taylor</h3>
+                <p>Grief & loss</p>
+                <span style="color: green; font-weight: bold;">Available</span>
+            </div>
+        </div>
+        
+        <!-- Окно чата -->
+        <div class="chat-container" id="chatContainer" style="display: none; margin-top: 2rem;">
+            <h2>Chat with <span id="currentListener">Listener</span></h2>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message message-incoming" id="welcomeMessage">
+                    Welcome! I'm here to listen. What's on your mind today?
+                </div>
+            </div>
+            
+            <div class="chat-input">
+                <textarea id="messageInput" placeholder="Type your message here..." rows="3"></textarea>
+                <button class="btn" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i> Send
+                </button>
+            </div>
+            
+            <button class="btn" onclick="endChat()" style="margin-top: 10px; background: #dc3545;">
+                <i class="fas fa-phone-slash"></i> End Chat
+            </button>
+        </div>
+    </div>
+
+    <footer style="background: #5A4C3D; color: white; text-align: center; padding: 2rem 0; margin-top: 3rem;">
+        <div class="container">
+            <p>© 2023 Our Ears Are Open</p>
+            <p><strong>If you're in crisis, call 988</strong></p>
+        </div>
+    </footer>
+
+    <script>
+        function selectVolunteer(name, avatar) {
+            document.getElementById('currentListener').textContent = name;
+            document.getElementById('chatContainer').style.display = 'block';
+            document.getElementById('welcomeMessage').textContent = `Hi! I'm ${name}. I'm here to listen. What's on your mind today?`;
+            document.getElementById('messageInput').focus();
+            
+            // Прокручиваем к чату
+            document.getElementById('chatContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Добавляем исходящее сообщение
+            const messagesDiv = document.getElementById('chatMessages');
+            const outgoingMsg = document.createElement('div');
+            outgoingMsg.className = 'message message-outgoing';
+            outgoingMsg.textContent = message;
+            messagesDiv.appendChild(outgoingMsg);
+            
+            // Очищаем поле
+            input.value = '';
+            
+            // Симулируем ответ через секунду
+            setTimeout(() => {
+                const responses = [
+                    "I hear what you're saying. Tell me more about that.",
+                    "That sounds really challenging. How are you feeling about it?",
+                    "Thank you for sharing that with me.",
+                    "I'm here with you. Take your time."
+                ];
+                const response = responses[Math.floor(Math.random() * responses.length)];
+                
+                const incomingMsg = document.createElement('div');
+                incomingMsg.className = 'message message-incoming';
+                incomingMsg.textContent = response;
+                messagesDiv.appendChild(incomingMsg);
+                
+                // Прокручиваем вниз
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 1000);
+            
+            // Прокручиваем вниз
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+        
+        function endChat() {
+            if (confirm('Are you sure you want to end the chat?')) {
+                document.getElementById('chatContainer').style.display = 'none';
+                document.getElementById('messageInput').value = '';
+                document.getElementById('chatMessages').innerHTML = 
+                    '<div class="message message-incoming">Welcome! I\'m here to listen. What\'s on your mind today?</div>';
+                alert('Chat ended. Thank you for sharing.');
+            }
+        }
+        
+        // Отправка по Enter
+        document.getElementById('messageInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

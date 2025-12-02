@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule a Call - Our Ears Are Open</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f5f0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: #5A4C3D;
+            color: white;
+            padding: 1rem 0;
+        }
+        .logo {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .schedule-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .time-slot {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .time-slot:hover {
+            border-color: #5A4C3D;
+            background: #f5f1e8;
+        }
+        .time-slot.selected {
+            background: #5A4C3D;
+            color: white;
+            border-color: #5A4C3D;
+        }
+        .btn {
+            padding: 12px 30px;
+            background: #5A4C3D;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        .btn:hover {
+            background: #8B7355;
+        }
+        .volunteer-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        .volunteer-option:hover {
+            border-color: #5A4C3D;
+        }
+        .volunteer-option.selected {
+            border-color: #5A4C3D;
+            background: #f5f1e8;
+        }
+        .volunteer-avatar {
+            font-size: 2.5rem;
+            margin-right: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <a href="/" class="logo">
+                <i class="fas fa-ear-listen"></i> Our Ears Are Open
+            </a>
+            <nav>
+                <a href="/" style="color: white; text-decoration: none; margin-left: 1rem;">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="/chat" style="color: white; text-decoration: none; margin-left: 1rem;">
+                    <i class="fas fa-comments"></i> Chat
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 style="color: #5A4C3D;">Schedule a Voice Call</h1>
+        <p>Book a 15-minute call with a compassionate listener for $2.99</p>
+        
+        <div class="schedule-card">
+            <h2>Step 1: Choose a Listener</h2>
+            <div id="volunteerOptions">
+                <div class="volunteer-option" onclick="selectVolunteer(this, 'Alex')">
+                    <div class="volunteer-avatar">🐯</div>
+                    <div>
+                        <h3 style="margin: 0;">Alex</h3>
+                        <p style="margin: 5px 0 0 0; color: #666;">Life transitions specialist</p>
+                    </div>
+                </div>
+                <div class="volunteer-option" onclick="selectVolunteer(this, 'Jamie')">
+                    <div class="volunteer-avatar">🐻</div>
+                    <div>
+                        <h3 style="margin: 0;">Jamie</h3>
+                        <p style="margin: 5px 0 0 0; color: #666;">Relationships expert</p>
+                    </div>
+                </div>
+                <div class="volunteer-option" onclick="selectVolunteer(this, 'Taylor')">
+                    <div class="volunteer-avatar">🐰</div>
+                    <div>
+                        <h3 style="margin: 0;">Taylor</h3>
+                        <p style="margin: 5px 0 0 0; color: #666;">Grief & loss support</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h2 style="margin-top: 2rem;">Step 2: Select Date & Time</h2>
+            
+            <div style="margin: 20px 0;">
+                <label for="datePicker">Select Date:</label>
+                <input type="date" id="datePicker" style="padding: 10px; margin-left: 10px; border-radius: 5px; border: 1px solid #ddd;">
+            </div>
+            
+            <h3>Available Time Slots:</h3>
+            <div class="time-slots" id="timeSlots">
+                <!-- Time slots will be generated by JS -->
+            </div>
+            
+            <h2 style="margin-top: 2rem;">Step 3: Confirm Booking</h2>
+            <div style="background: #f9f9f9; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                <p><strong>Selected Listener:</strong> <span id="selectedVolunteer">None</span></p>
+                <p><strong>Selected Time:</strong> <span id="selectedTime">None</span></p>
+                <p><strong>Duration:</strong> 15 minutes</p>
+                <p><strong>Price:</strong> $2.99</p>
+            </div>
+            
+            <button class="btn" onclick="bookCall()" style="width: 100%;">
+                <i class="fas fa-calendar-check"></i> Book & Pay $2.99
+            </button>
+        </div>
+    </div>
+
+    <footer style="background: #5A4C3D; color: white; text-align: center; padding: 2rem 0; margin-top: 3rem;">
+        <div class="container">
+            <p>© 2023 Our Ears Are Open</p>
+            <p><strong>If you're in crisis, call 988</strong></p>
+        </div>
+    </footer>
+
+    <script>
+        let selectedVolunteer = null;
+        let selectedTime = null;
+        
+        // Генерируем временные слоты
+        function generateTimeSlots() {
+            const timeSlotsDiv = document.getElementById('timeSlots');
+            const times = [
+                '9:00 AM', '9:30 AM', '10:00 AM', '10:30 AM',
+                '11:00 AM', '11:30 AM', '1:00 PM', '1:30 PM',
+                '2:00 PM', '2:30 PM', '3:00 PM', '3:30 PM',
+                '4:00 PM', '4:30 PM', '5:00 PM', '5:30 PM'
+            ];
+            
+            timeSlotsDiv.innerHTML = '';
+            times.forEach(time => {
+                const slot = document.createElement('div');
+                slot.className = 'time-slot';
+                slot.textContent = time;
+                slot.onclick = function() {
+                    // Снимаем выделение со всех
+                    document.querySelectorAll('.time-slot').forEach(s => {
+                        s.classList.remove('selected');
+                    });
+                    // Выделяем выбранный
+                    this.classList.add('selected');
+                    selectedTime = time;
+                    document.getElementById('selectedTime').textContent = time;
+                };
+                timeSlotsDiv.appendChild(slot);
+            });
+        }
+        
+        function selectVolunteer(element, name) {
+            // Снимаем выделение со всех
+            document.querySelectorAll('.volunteer-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            // Выделяем выбранный
+            element.classList.add('selected');
+            selectedVolunteer = name;
+            document.getElementById('selectedVolunteer').textContent = name;
+        }
+        
+        function bookCall() {
+            if (!selectedVolunteer) {
+                alert('Please select a listener first');
+                return;
+            }
+            if (!selectedTime) {
+                alert('Please select a time slot');
+                return;
+            }
+            
+            const date = document.getElementById('datePicker').value;
+            if (!date) {
+                alert('Please select a date');
+                return;
+            }
+            
+            alert(`Booking confirmed!\n\nListener: ${selectedVolunteer}\nDate: ${date}\nTime: ${selectedTime}\n\nA confirmation email has been sent.`);
+            
+            // Сброс формы
+            document.querySelectorAll('.volunteer-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            document.querySelectorAll('.time-slot').forEach(s => {
+                s.classList.remove('selected');
+            });
+            document.getElementById('datePicker').value = '';
+            selectedVolunteer = null;
+            selectedTime = null;
+            document.getElementById('selectedVolunteer').textContent = 'None';
+            document.getElementById('selectedTime').textContent = 'None';
+        }
+        
+        // Устанавливаем минимальную дату (сегодня)
+        document.getElementById('datePicker').min = new Date().toISOString().split('T')[0];
+        
+        // Генерируем временные слоты при загрузке
+        generateTimeSlots();
+    </script>
+</body>
+</html>

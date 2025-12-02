@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Ears Are Open - A Listening Space</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Временные стили для быстрого старта */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f5f0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background: #5A4C3D;
+            color: white;
+            padding: 1rem 0;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2rem;
+        }
+        .hero {
+            background: linear-gradient(135deg, #f5f1e8, #e8dccc);
+            padding: 4rem 0;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #5A4C3D;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #5A4C3D;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            margin: 10px;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: #8B7355;
+        }
+        .btn-secondary {
+            background: transparent;
+            color: #5A4C3D;
+            border: 2px solid #5A4C3D;
+        }
+        footer {
+            background: #5A4C3D;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Заголовок -->
+    <header>
+        <div class="container header-content">
+            <a href="/" class="logo">
+                <i class="fas fa-ear-listen"></i> Our Ears Are Open
+            </a>
+            <nav class="main-nav">
+                <a href="/">Home</a>
+                <a href="/chat">Chat</a>
+                <a href="/schedule">Schedule</a>
+                <a href="#">Sign In</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Главный баннер -->
+    <section class="hero">
+        <div class="container">
+            <h1>You're Not Alone.<br>We're Here to Listen.</h1>
+            <p>A safe, confidential space to share your thoughts, feelings, and experiences with a compassionate listener.</p>
+            
+            <div style="margin-top: 2rem;">
+                <a href="/chat" class="btn btn-primary">
+                    <i class="fas fa-comments"></i> Start Free Chat
+                </a>
+                <a href="/schedule" class="btn btn-secondary">
+                    <i class="fas fa-phone"></i> Schedule Call
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как это работает -->
+    <section class="container" style="padding: 3rem 0;">
+        <h2 style="text-align: center; color: #5A4C3D;">How It Works</h2>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem;">
+            <div style="text-align: center; padding: 2rem; background: white; border-radius: 10px;">
+                <div style="font-size: 2rem; color: #8B7355; margin-bottom: 1rem;">1</div>
+                <h3>Choose a Listener</h3>
+                <p>Select from our compassionate volunteers</p>
+            </div>
+            <div style="text-align: center; padding: 2rem; background: white; border-radius: 10px;">
+                <div style="font-size: 2rem; color: #8B7355; margin-bottom: 1rem;">2</div>
+                <h3>Pick a Time</h3>
+                <p>Schedule a call or join chat instantly</p>
+            </div>
+            <div style="text-align: center; padding: 2rem; background: white; border-radius: 10px;">
+                <div style="font-size: 2rem; color: #8B7355; margin-bottom: 1rem;">3</div>
+                <h3>Share Freely</h3>
+                <p>Talk in a judgment-free space</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Призыв к действию -->
+    <section style="background: #f5f1e8; padding: 4rem 0; text-align: center;">
+        <div class="container">
+            <h2 style="color: #5A4C3D;">Ready to Talk?</h2>
+            <p style="font-size: 1.2rem;">Take the first step toward feeling heard</p>
+            <div style="margin-top: 2rem;">
+                <a href="/chat" class="btn btn-primary" style="padding: 15px 30px; font-size: 1.1rem;">
+                    <i class="fas fa-comment-dots"></i> Start Free Chat Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <p>© 2023 Our Ears Are Open. All rights reserved.</p>
+            <p style="margin-top: 1rem; font-size: 1.2rem;">
+                <i class="fas fa-phone"></i> Crisis Line: <strong>988</strong>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Простой скрипт -->
+    <script>
+        console.log('Our Ears Are Open - Home Page Loaded');
+        
+        // Простая навигация
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') {
+                    e.preventDefault();
+                    alert('Sign In feature coming soon!');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
